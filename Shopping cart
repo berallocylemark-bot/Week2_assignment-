@@ -1,0 +1,49 @@
+def cart_system():
+    items = []
+
+    while True:
+        print("\n --- MINI CART ---")
+        print("1 - Add Product")
+        print("2 - Show Cart")
+        print("3 - Remove Product")
+        print("4 - Clear Cart")
+        print("5 - Exit")
+
+        option = input("Select option: ")
+
+        if option == "1":
+            product = input("Product name: ")
+            items.append(product)
+            print("✔", product, "added!")
+
+        elif option == "2":
+            if len(items) == 0:
+                print("Your cart is empty.")
+            else:
+                print("\nYour Cart:")
+                count = 1
+                for product in items:
+                    print(count, ".", product)
+                    count += 1
+                print("Total items:", len(items))
+
+        elif option == "3":
+            remove = input("Product to remove: ")
+            if remove in items:
+                items.remove(remove)
+                print(remove, "removed.")
+            else:
+                print("That item is not in the cart.")
+
+        elif option == "4":
+            items.clear()
+            print("Cart cleared.")
+
+        elif option == "5":
+            print("Goodbye shopper!")
+            break
+
+        else:
+            print("Please choose a valid option.")
+
+cart_system()
